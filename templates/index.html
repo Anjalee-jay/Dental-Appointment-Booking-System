@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dental Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="logo">D</div>
+        <div>
+          <h1>Dental Assistant</h1>
+          <p>Appointments - Booking - Scheduling</p>
+        </div>
+      </div>
+      <div class="status">AI Online</div>
+    </header>
+
+    <section class="actions" id="quickActions">
+      <button data-prompt="Show available slots for an orthodontist">Available slots</button>
+      <button data-prompt="Book patient 1000082 with Emily Johnson on 5/10/2026 9:00">Book appointment</button>
+      <button data-prompt="What appointments does patient 1000048 have?">Check my bookings</button>
+      <button data-prompt="Cancel appointment for patient 1000082 at 5/10/2026 9:00">Cancel visit</button>
+      <button data-prompt="Reschedule patient 1000082 from 5/10/2026 9:00 to 5/12/2026 10:00">Reschedule</button>
+    </section>
+
+    <section class="chat-panel" id="chatPanel">
+      <div class="empty">Start with a quick action above or ask a question below.</div>
+    </section>
+
+    <form class="composer" id="chatForm">
+      <textarea id="messageInput" placeholder="Ask about appointments, booking, cancellations..."></textarea>
+      <button type="submit" id="sendButton" aria-label="Send">&gt;</button>
+    </form>
+
+    <footer class="chips">
+      <span class="chips-label">Specialists:</span>
+      <span class="chip">General Dentist</span>
+      <span class="chip">Orthodontist</span>
+      <span class="chip">Oral Surgeon</span>
+      <span class="chip">Cosmetic</span>
+      <span class="chip">Pediatric</span>
+      <span class="chip">Emergency</span>
+    </footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
